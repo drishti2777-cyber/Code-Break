@@ -375,8 +375,10 @@ public class WelcomeFrameV2 extends JFrame {
             g.setColor(color);
             g.setStroke(new BasicStroke(1.5f));
             g.draw(shield);
-            g.drawLine(x + s * 0.5, y + 5, x + s * 0.5, y + s - 5);
-            g.drawLine(x + 5, y + s * .45, x + s - 5, y + s * .45);
+            g.drawLine(x + (int) (s * 0.5), y + 5,
+                    x + (int) (s * 0.5), y + s - 5);
+            g.drawLine(x + 5, y + (int) (s * 0.45),
+                    x + s - 5, y + (int) (s * 0.45));
         }
     }
 
