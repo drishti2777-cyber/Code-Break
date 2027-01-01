@@ -361,13 +361,17 @@ public class WelcomeFrameV2 extends JFrame {
         }
 
         private void drawShield(Graphics2D g, int x, int y, int s, Color color) {
+            // Keep every coordinate integer for Graphics.drawLine(int, int, int, int).
+            int midX = x + s / 2;
+            int crossY = y + (s * 45) / 100;
+
             Path2D shield = new Path2D.Double();
-            shield.moveTo(x + s * .5, y);
-            shield.lineTo(x + s * .90, y + s * .16);
-            shield.lineTo(x + s * .84, y + s * .63);
-            shield.lineTo(x + s * .5, y + s);
-            shield.lineTo(x + s * .16, y + s * .63);
-            shield.lineTo(x + s * .10, y + s * .16);
+            shield.moveTo(midX, y);
+            shield.lineTo(x + (s * 90) / 100, y + (s * 16) / 100);
+            shield.lineTo(x + (s * 84) / 100, y + (s * 63) / 100);
+            shield.lineTo(midX, y + s);
+            shield.lineTo(x + (s * 16) / 100, y + (s * 63) / 100);
+            shield.lineTo(x + (s * 10) / 100, y + (s * 16) / 100);
             shield.closePath();
 
             g.setColor(new Color(0, 225, 255, 26));
@@ -375,10 +379,9 @@ public class WelcomeFrameV2 extends JFrame {
             g.setColor(color);
             g.setStroke(new BasicStroke(1.5f));
             g.draw(shield);
-            g.drawLine(x + (int) (s * 0.5), y + 5,
-                    x + (int) (s * 0.5), y + s - 5);
-            g.drawLine(x + 5, y + (int) (s * 0.45),
-                    x + s - 5, y + (int) (s * 0.45));
+
+            g.drawLine(midX, y + 5, midX, y + s - 5);
+            g.drawLine(x + 5, crossY, x + s - 5, crossY);
         }
     }
 
